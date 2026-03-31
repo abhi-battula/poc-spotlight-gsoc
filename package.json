@@ -4,16 +4,20 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build",
+    "dev": "npm run generate:data && vite",
+    "build": "npm run generate:data && tsc -b && vite build",
+    "generate:data": "tsx scripts/generateData.ts",
     "lint": "eslint .",
     "preview": "vite preview"
   },
   "dependencies": {
     "asciidoctor": "^3.0.4",
+    "dompurify": "^3.3.3",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
     "react-router-dom": "^7.13.2",
+    "ts-node": "^10.9.2",
+    "tsx": "^4.21.0",
     "vite-plugin-prerender": "^1.0.8"
   },
   "devDependencies": {

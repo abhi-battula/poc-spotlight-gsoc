@@ -1,5 +1,6 @@
 import { useParams } from "react-router-dom";
 import { getContributorBySlug } from "../utils/dataLayer";
+import DOMPurify from "dompurify";
 
 function ContributorPage() {
   const { slug } = useParams();
@@ -10,10 +11,12 @@ function ContributorPage() {
   return (
     <div>
       <h1>{contributor.title}</h1>
-      <p>GitHub: {contributor.github}</p>
+      <p>GitHub: {contributor.attributes.github}</p>
 
       <div
-        dangerouslySetInnerHTML={{ __html: contributor.html }}
+        dangerouslySetInnerHTML={{
+          __html: DOMPurify.sanitize(contributor.html),
+        }}
       />
     </div>
   );
